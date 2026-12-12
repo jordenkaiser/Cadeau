@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadeau</title>
+<meta name="claude:search" content="Een persoonlijke cadeau-onthulling in het Nederlands die je stap voor stap doorklikt. Elk scherm geeft een hint: sneeuw en ijs, handschoenen, een motor, een helm, snelheid en een kaart van Nederland, tot het cadeau wordt onthuld met een korte animatie van twee karters. Donker vormgegeven, als een filmische teaser of digitale verjaardagskaart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05080f;--ink:#f2f7ff;--dim:#8c9bb3;--ice:#6fd9ff;--hot:#ff5a1f;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(28px,5vh,56px) clamp(18px,5vw,48px) clamp(104px,14vh,124px);text-align:center;overflow-y:auto;overflow-x:hidden;
+  opacity:0;visibility:hidden;transition:opacity .7s ease;z-index:1}
+.scene.on{opacity:1;visibility:visible;z-index:2}
+.cap{font-size:clamp(11px,1.6vw,13px);letter-spacing:.32em;text-transform:uppercase;color:var(--ice);margin-bottom:18px;opacity:.85}
+.hl{font-size:clamp(32px,7.4vw,84px);max-width:14ch;margin-inline:auto}
+.sub{margin:16px auto 0;color:var(--dim);font-size:clamp(14px,2vw,18px);max-width:32ch;line-height:1.5}
+.art{position:relative;width:min(520px,80vw);margin:clamp(14px,3vh,30px) 0;flex:0 0 auto}
+.on .rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.on .rise:nth-child(2){animation-delay:.1s}.on .rise:nth-child(3){animation-delay:.2s}
+.on .rise:nth-child(4){animation-delay:.3s}.on .rise:nth-child(5){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+</style>
+
+<div id="stage">
+<style>
+#s0{background:radial-gradient(1200px 700px at 50% 45%,#10203a 0%,#05080f 70%)}
+.env{width:min(470px,88vw);border:1px solid var(--line);border-radius:16px;padding:0 24px 26px;overflow:hidden;
+  background:rgba(255,255,255,.03);backdrop-filter:blur(6px);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.env .cap{margin-top:20px}
+.photo{position:relative;margin:0 -24px;line-height:0}
+.photo img{width:100%;height:auto;display:block;filter:saturate(1.05) contrast(1.03)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,15,0) 55%,rgba(5,8,15,.95) 100%)}
+
+</style>
+<section class="scene on" id="s0">
+  <div class="env rise">
+    <figure class="photo"><img src="pap.jpg" alt="Wij samen op de tribune" width="1200" height="675" loading="eager"></figure>
+    <div class="cap">Voor jou</div>
+    <h1 class="hl" style="font-size:clamp(28px,5.8vw,52px)">Pap,<br>dit is je cadeau</h1>
+  </div>
+</section>
+
+<style>
+#s5{background:linear-gradient(180deg,#071428 0%,#0d2238 45%,#17384f 100%)}
+#s5 .peaks{position:absolute;left:0;bottom:0;width:100%;pointer-events:none}
+.on #s5 .sheen{animation:glint 5s ease-in-out 1.2s infinite}
+@keyframes glint{0%,65%,100%{opacity:0}20%{opacity:.28}40%{opacity:0}}
+.flake{position:absolute;top:-10px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.75}
+.on .flake{animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(28px)}}
+#s5 h2,#s5 .sub{position:relative;z-index:3}
+</style>
+<section class="scene" id="s5">
+  <svg class="peaks" viewBox="0 0 400 160" preserveAspectRatio="none" style="height:46vh">
+    <defs>
+      <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3f6f8f" stop-opacity=".2"/>
+        <stop offset=".4" stop-color="#86b9d6" stop-opacity=".62"/>
+        <stop offset="1" stop-color="#e2f3ff" stop-opacity=".95"/>
+      </linearGradient>
+      <linearGradient id="bank" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#a7c8dc" stop-opacity="0"/>
+        <stop offset="1" stop-color="#f6fcff" stop-opacity=".92"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 160 L26 58 L62 80 L100 40 L136 70 L174 46 L200 62 L230 38 L264 74 L300 44 L338 78 L372 52 L400 160Z" fill="#1d4160" opacity=".92"/>
+    <g fill="#dff1ff">
+      <path d="M100 40 L108.6 47.2 L100 52 L92.4 48Z"/>
+      <path d="M230 38 L237.5 45.9 L230 50 L222.2 44.2Z"/>
+      <path d="M300 44 L307.6 50.8 L300 55 L292.1 50.6Z" opacity=".9"/>
+      <path d="M174 46 L181.3 50.5 L174 54 L166.4 50.8Z" opacity=".9"/>
+    </g>
+    <path d="M0 160 L30 82 L66 100 L104 62 L140 92 L170 74 L200 92 L232 68 L268 98 L304 58 L340 102 L374 80 L400 160Z" fill="#0b2033"/>
+    <g fill="#cfe4f3" opacity=".8">
+      <path d="M104 62 L111 68 L104 71 L97.6 68.4Z"/>
+      <path d="M304 58 L310.5 64.5 L304 67.5 L297.8 64.2Z"/>
+      <path d="M232 68 L238 73 L232 76 L226 72.8Z" opacity=".8"/>
+      <path d="M170 74 L175.5 78.5 L170 81 L164.5 78.4Z" opacity=".8"/>
+    </g>
+    <g>
+      <path d="M198.8 92 L52 160 L18 160 L197.3 92Z" fill="url(#bank)"/>
+      <path d="M201.2 92 L348 160 L382 160 L202.7 92Z" fill="url(#bank)"/>
+      <path d="M198.8 92 L201.2 92 L348 160 L52 160Z" fill="url(#ice)"/>
+      <g fill="#ffffff">
+        <rect x="199.8" y="97" width=".4" height="2" opacity=".4"/>
+        <rect x="199.6" y="105.5" width=".8" height="3.5" opacity=".55"/>
+        <rect x="199.2" y="118" width="1.6" height="6.5" opacity=".7"/>
+        <rect x="198.7" y="135" width="2.6" height="10" opacity=".85"/>
+        <rect x="198" y="153" width="4" height="7" opacity=".95"/>
+      </g>
+      <g fill="none" stroke="#ffffff" stroke-linecap="round" opacity=".26">
+        <path d="M176 122c14 3 34 3 48 0" stroke-width=".9"/>
+        <path d="M150 146c22 4 78 4 100 0" stroke-width="1.2"/>
+      </g>
+      <path class="sheen" d="M152 156 L210 106 L218 111 L166 158Z" fill="#ffffff" opacity="0"/>
+    </g>
+  </svg>
+  <h2 class="hl rise">Sneeuw.<br>IJs. Kou.</h2>
+  <p class="sub rise">Witte vlakte, bergen aan de horizon, ijs onder je banden. Pak je koffer, pap.</p>
+</section>
+
+<style>
+#s3{background:radial-gradient(800px 600px at 50% 50%,#0d1b2b 0%,#05080f 75%)}
+#s3 svg{filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.on #s3 svg{animation:float 3.8s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(4px)}to{transform:translateY(-8px)}}
+</style>
+<section class="scene" id="s3">
+  <h2 class="hl rise">Handschoenen<br>aan</h2>
+  <div class="art rise" style="width:min(300px,64vw)">
+    <svg viewBox="0 0 288 206" width="100%" role="img" aria-label="Handschoenen">
+      <defs>
+        <linearGradient id="gshell" x1=".15" y1="0" x2=".85" y2="1">
+          <stop offset="0" stop-color="#3c516e"/><stop offset=".6" stop-color="#243249"/><stop offset="1" stop-color="#141d2b"/>
+        </linearGradient>
+        <g id="gv">
+          <path d="M34 98C22 101 11 111 8 121c-3 11 5 18 15 15 10-3 16-14 18-24z"
+                fill="url(#gshell)" stroke="rgba(130,200,240,.4)" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M32 90V48a10 10 0 0 1 20 0v34l3-46a10 10 0 0 1 20 0l1 46 2-40a10 10 0 0 1 20 0l1 44 2-20a8.5 8.5 0 0 1 17 0v38c3 9 3 20 1 30-3 14-13 22-27 22H56c-14 0-24-8-27-22-2-10-2-21 1-30z"
+                fill="url(#gshell)" stroke="rgba(130,200,240,.45)" stroke-width="2.4" stroke-linejoin="round"/>
+          <g fill="none" stroke="rgba(170,215,245,.3)" stroke-width="2" stroke-linecap="round">
+            <path d="M53 86V58"/><path d="M76 84V54"/><path d="M99 88V62"/>
+            <path d="M36 104c18 7 56 7 82 0"/>
+            <path d="M46 128c20 6 44 6 62 0"/>
+          </g>
+          <rect x="26" y="140" width="100" height="32" rx="14" fill="#101a28" stroke="rgba(130,200,240,.35)" stroke-width="2.2"/>
+          <rect x="26" y="149" width="100" height="10" rx="5" fill="#ff5a1f" opacity=".85"/>
+          <rect x="92" y="144" width="18" height="21" rx="4" fill="#0a121d" stroke="rgba(130,200,240,.3)" stroke-width="1.8"/>
+        </g>
+      </defs>
+      <ellipse cx="144" cy="194" rx="112" ry="8" fill="rgba(111,217,255,.12)"/>
+      <use href="#gv" xlink:href="#gv" transform="translate(8,10) rotate(-7 76 95)"/>
+      <use href="#gv" xlink:href="#gv" transform="translate(280,10) scale(-1,1) rotate(-7 76 95)"/>
+    </svg>
+  </div>
+  <p class="sub rise">Want waar we heen gaan, heb je ze echt nodig.</p>
+</section>
+
+<style>
+#s1{background:radial-gradient(900px 600px at 50% 60%,#1c0d06 0%,#05080f 72%)}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:96px}
+.bars i{display:block;width:7px;background:linear-gradient(180deg,var(--hot),#7a2708);border-radius:3px;height:14%}
+.on .bars i{animation:bar .62s ease-in-out infinite alternate}
+@keyframes bar{to{height:100%}}
+.dial{width:160px;height:84px;margin:0 auto 10px;position:relative}
+.needle{transform-origin:100px 92px}
+.on .needle{animation:rev 1.9s cubic-bezier(.5,0,.5,1) infinite alternate}
+@keyframes rev{from{transform:rotate(-14deg)}to{transform:rotate(78deg)}}
+.on #s1 .shake{animation:shake .14s linear infinite}
+@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}75%{transform:translate(-1px,1px)}}
+</style>
+<section class="scene" id="s1">
+  <div class="shake">
+      <h2 class="hl rise">Motor<br>aan</h2>
+  </div>
+  <div class="art rise">
+    <div class="dial">
+      <svg viewBox="0 0 200 100" width="100%"><path d="M14 92a86 86 0 0 1 172 0" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M131 23a86 86 0 0 1 55 69" fill="none" stroke="#ff5a1f" stroke-width="7" stroke-linecap="round"/>
+      <g class="needle"><line x1="100" y1="92" x2="100" y2="22" stroke="#f2f7ff" stroke-width="4" stroke-linecap="round"/></g>
+      <circle cx="100" cy="92" r="8" fill="#f2f7ff"/></svg>
+    </div>
+    <div class="bars">
+      <i style="animation-delay:0s"></i><i style="animation-delay:.09s"></i><i style="animation-delay:.21s"></i><i style="animation-delay:.05s"></i>
+      <i style="animation-delay:.3s"></i><i style="animation-delay:.14s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.02s"></i>
+      <i style="animation-delay:.18s"></i><i style="animation-delay:.33s"></i><i style="animation-delay:.08s"></i><i style="animation-delay:.27s"></i>
+      <i style="animation-delay:.12s"></i><i style="animation-delay:.36s"></i><i style="animation-delay:.04s"></i><i style="animation-delay:.2s"></i>
+      <i style="animation-delay:.29s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.23s"></i><i style="animation-delay:.16s"></i>
+    </div>
+  </div>
+  <p class="sub rise">Motoren die warmdraaien. Dat geluid dat je in je borst voelt.</p>
+</section>
+
+<style>
+#s4{background:radial-gradient(800px 600px at 50% 45%,#121c2e 0%,#05080f 75%)}
+#s4 svg{filter:drop-shadow(0 20px 34px rgba(0,0,0,.6))}
+.on #s4 .visor{animation:shut 1.1s cubic-bezier(.4,0,.2,1) .7s both}
+@keyframes shut{from{transform:translateY(-44px)}to{transform:translateY(0)}}
+.on #s4 .gleam{animation:sweep 1.1s ease-out 1.75s both}
+@keyframes sweep{from{opacity:0;transform:translateX(-70px)}40%{opacity:.75}to{opacity:0;transform:translateX(70px)}}
+</style>
+<section class="scene" id="s4">
+  <h2 class="hl rise">Vizier<br>omlaag</h2>
+  <div class="art rise" style="width:min(230px,48vw)">
+    <svg viewBox="0 0 240 240" role="img" width="100%" aria-label="Integraalhelm">
+      <defs>
+        <linearGradient id="hs" x1=".2" y1="0" x2=".8" y2="1">
+          <stop offset="0" stop-color="#3a4d68"/><stop offset=".55" stop-color="#223044"/><stop offset="1" stop-color="#121a27"/>
+        </linearGradient>
+        <linearGradient id="vz" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5d93b6"/><stop offset="1" stop-color="#20425c"/>
+        </linearGradient>
+        <clipPath id="shell">
+          <path d="M120 22c58 0 88 44 88 100v36c0 34-24 56-57 58H89c-33-2-57-24-57-58v-36C32 66 62 22 120 22z"/>
+        </clipPath>
+      </defs>
+      <ellipse cx="120" cy="226" rx="78" ry="9" fill="rgba(111,217,255,.12)"/>
+      <path d="M120 22c58 0 88 44 88 100v36c0 34-24 56-57 58H89c-33-2-57-24-57-58v-36C32 66 62 22 120 22z"
+            fill="url(#hs)" stroke="rgba(130,200,240,.4)" stroke-width="2.5"/>
+      <g clip-path="url(#shell)">
+        <path d="M107 20h26l-4 68h-18z" fill="#ff5a1f" opacity=".92"/>
+        <path d="M58 100c0-16 13-24 29-24h66c16 0 29 8 29 24v26c0 16-13 26-29 26H87c-16 0-29-10-29-26z" fill="#060c15"/>
+        <g class="visor">
+          <path d="M54 98c0-18 15-28 33-28h66c18 0 33 10 33 28v28c0 18-15 28-33 28H87c-18 0-33-10-33-28z"
+                fill="url(#vz)" opacity=".95"/>
+          <path d="M72 92c10-12 26-17 44-17" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="6" stroke-linecap="round"/>
+          <rect class="gleam" x="70" y="68" width="18" height="90" rx="9" fill="#eaf8ff" opacity="0" transform="rotate(14 79 113)"/>
+        </g>
+        <rect x="86" y="40" width="26" height="11" rx="5.5" fill="#0d1623"/>
+        <rect x="128" y="40" width="26" height="11" rx="5.5" fill="#0d1623"/>
+        <path d="M94 176h52c6 0 10 4 10 10v10c0 6-4 10-10 10H94c-6 0-10-4-10-10v-10c0-6 4-10 10-10z" fill="#0b131f"/>
+        <path d="M94 184h52M94 192h52" stroke="rgba(130,200,240,.3)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M32 158h176" stroke="rgba(130,200,240,.18)" stroke-width="3"/>
+      </g>
+    </svg>
+  </div>
+  <p class="sub rise">Vizier dicht, hoofd leeg. En dan kijk je op...</p>
+</section>
+
+<style>
+#s2{background:linear-gradient(180deg,#0a1526 0%,#05080f 100%);overflow:hidden}
+.streak{position:absolute;height:2px;background:linear-gradient(90deg,transparent,var(--ice),transparent);opacity:0;border-radius:2px}
+.on .streak{animation:zoom 1s linear infinite}
+@keyframes zoom{0%{transform:translateX(70vw) scaleX(.3);opacity:0}15%{opacity:.9}100%{transform:translateX(-90vw) scaleX(1.6);opacity:0}}
+.horizon{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,transparent,#060a14);pointer-events:none}
+</style>
+<section class="scene" id="s2">
+  <div class="streak" style="top:18%;width:38vw;animation-delay:0s"></div>
+  <div class="streak" style="top:27%;width:26vw;animation-delay:.3s"></div>
+  <div class="streak" style="top:36%;width:46vw;animation-delay:.55s"></div>
+  <div class="streak" style="top:64%;width:32vw;animation-delay:.15s"></div>
+  <div class="streak" style="top:73%;width:50vw;animation-delay:.72s"></div>
+  <div class="streak" style="top:84%;width:22vw;animation-delay:.42s"></div>
+  <div class="horizon"></div>
+  <h2 class="hl rise">Gas erop</h2>
+  <p class="sub rise">Bochten aansnijden, tegensturen, net iets te laat remmen. Jij weet precies waar dit heen gaat.</p>
+</section>
+
+<style>
+#s6{background:radial-gradient(800px 600px at 50% 40%,#101d2e 0%,#05080f 78%)}
+.on #s6 .pin{animation:drop 1s cubic-bezier(.3,1.5,.5,1) .3s both}
+@keyframes drop{from{transform:translateY(-110px);opacity:0}to{transform:none;opacity:1}}
+.on #s6 .ring{animation:ping 2s ease-out .9s infinite}
+@keyframes ping{from{r:6;opacity:.9}to{r:40;opacity:0}}
+.strike{position:relative;display:inline-block;color:var(--dim)}
+.strike::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:4px;background:var(--hot);border-radius:2px;transform:scaleX(0);transform-origin:left}
+.on .strike::after{animation:cross .5s ease .6s both}
+@keyframes cross{to{transform:scaleX(1)}}
+</style>
+<section class="scene" id="s6">
+  <div class="cap rise">Eventjes dit</div>
+  <h2 class="hl rise"><span class="strike">De Alpen?</span><br>Nee joh.</h2>
+  <div class="art rise" style="width:min(168px,36vw)">
+    <svg viewBox="-6 -6 212 236" width="100%" role="img" aria-label="Kaart van Nederland met de locatie bij Breda">
+      <path d="M70.1 38.8L86.8 41.3L102.3 28.7L116.9 20.3L134.5 16.9L147.5 1.7L164.2 0.0L180.8 0.0L189.1 8.4L200.0 15.2L193.2 35.4L191.7 48.9L176.1 64.1L192.7 83.5L176.6 109.7L188.1 119.8L174.5 128.3L158.4 134.2L146.0 128.3L134.5 140.9L148.6 161.2L141.3 183.9L148.6 189.0L140.8 189.8L138.2 201.7L138.7 224.4L121.0 224.4L118.4 216.9L125.7 205.9L120.5 199.1L114.3 185.6L96.6 182.3L88.8 162.8L72.7 167.9L53.5 166.2L44.7 173.8L26.0 186.5L0.0 172.1L3.6 162.8L4.2 158.6L17.7 145.1L25.5 136.7L33.2 129.9L35.8 121.5L46.8 110.5L55.6 99.6L61.8 81.0L65.5 67.5L67.0 54.8Z"
+        fill="#16243a" stroke="rgba(111,217,255,.45)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M86.8 41.3L102.3 28.7L108.6 32.9L122.6 48.1L124.2 69.2L109.6 75.9L98.2 87.8L88.8 92.0L89.4 81.0L87.8 66.7L90.4 54.0Z"
+        fill="#09101c" stroke="rgba(111,217,255,.2)" stroke-width="1.5"/>
+      <circle class="ring" cx="70.6" cy="156.9" r="6" fill="none" stroke="#ff5a1f" stroke-width="2.5"/>
+      <g class="pin"><path d="M70.6 122a17 17 0 0 1 17 17c0 13-17 30-17 30s-17-17-17-30a17 17 0 0 1 17-17z" fill="#ff5a1f"/>
+      <circle cx="70.6" cy="139" r="6" fill="#05080f"/></g>
+    </svg>
+  </div>
+  <p class="sub rise">Het is gewoon een stukje onder Breda. Scheelt je een hoop reistijd. En het ijs ligt er altijd goed.</p>
+</section>
+
+<style>
+#s7{background:radial-gradient(1000px 700px at 50% 42%,#123a52 0%,#061220 70%)}
+.film{width:min(560px,86vw);margin:14px auto 4px;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(111,217,255,.25);box-shadow:0 24px 50px rgba(0,0,0,.5);line-height:0;flex:0 0 auto}
+.film video{width:100%;height:auto;display:block}
+#s7 .hl{font-size:clamp(34px,8.4vw,92px);color:#eaf8ff;text-shadow:0 0 40px rgba(111,217,255,.35)}
+.on .shard{animation:spray 1.4s ease-out infinite}
+@keyframes spray{from{transform:translate(0,0) scale(1);opacity:.9}to{transform:translate(-70px,-30px) scale(.2);opacity:0}}
+.card{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:22px;max-width:560px;width:100%;flex:0 0 auto}
+.card div{flex:1 1 150px;background:#081523;padding:14px 16px;text-align:left}
+.card b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ice);margin-bottom:6px;font-weight:500}
+.card span{font-size:17px;font-weight:500}
+</style>
+<section class="scene" id="s7">
+  <div class="cap rise">Het cadeau</div>
+  <h2 class="hl rise">IJs&shy;karten</h2>
+  <div class="film rise">
+    <video src="ijskarten.mp4" poster="poster.jpg" autoplay loop muted playsinline preload="auto"></video>
+  </div>
+  <p class="sub rise" style="max-width:38ch;margin-top:10px;margin-inline:auto">Elektrische karts, op het ijs, met bochten die je driftend moet nemen. <b style="color:#eaf8ff;font-weight:700">Let's go!</b></p>
+  <div class="card rise">
+    <div><b>Wanneer</b><span>Januari</span></div>
+    <div><b>Waar</b><span>Rucphen-Breda</span></div>
+  </div>
+</section>
+</div>
+
+<style>
+#hud{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:18px 20px calc(18px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none}
+#dots{display:flex;gap:7px;pointer-events:auto}
+#dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);transition:.4s}
+#dots i.done{background:var(--ice)}
+#next{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;
+  background:var(--ink);color:#05080f;font-weight:700;font-size:15px;transition:transform .2s,background .2s}
+#next:hover{transform:translateX(4px)}
+#next.fin{background:var(--hot);color:#fff}
+#back{pointer-events:auto;color:var(--dim);font-size:13px;padding:10px;opacity:0;transition:.3s}
+#back.show{opacity:1}
+#next .arw{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@media (max-width:520px){#hud{flex-wrap:wrap;justify-content:center}#next{order:-1;width:100%;justify-content:center}}
+</style>
+<div id="hud">
+  <button id="back">&larr; terug</button>
+  <div id="dots"></div>
+  <button id="next">Verder <span class="arw">&rarr;</span></button>
+</div>
+
+<script>
+(function(){
+  var scenes=[].slice.call(document.querySelectorAll('.scene'));
+  var dots=document.getElementById('dots'),next=document.getElementById('next'),back=document.getElementById('back');
+  var labels=['Begin','Verder','Verder','Verder','Verder','Verder','Toch nog iets','Onthul het cadeau'];
+  var i=0;
+  scenes.forEach(function(){var d=document.createElement('i');dots.appendChild(d);});
+  var di=[].slice.call(dots.children);
+
+  function go(n){
+    if(n<0||n>=scenes.length)return;
+    scenes[i].classList.remove('on'); i=n; scenes[i].classList.add('on');
+    di.forEach(function(d,k){d.classList.toggle('done',k<=i)});
+    back.classList.toggle('show',i>0);
+    if(i===scenes.length-1){next.style.display='none';back.style.marginRight='auto'}
+    else{next.style.display='';next.innerHTML=(labels[i+1]||'Verder')+' <span class="arw">&rarr;</span>';
+         next.classList.toggle('fin',i===scenes.length-2)}
+  }
+  next.addEventListener('click',function(){go(i+1)});
+  back.addEventListener('click',function(){go(i-1)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();go(i+1)}
+    if(e.key==='ArrowLeft'){go(i-1)}
+  });
+
+  // sneeuw
+  var s5=document.getElementById('s5');
+  for(var k=0;k<40;k++){
+    var f=document.createElement('span');f.className='flake';
+    f.style.left=(Math.random()*100)+'%';
+    f.style.animationDuration=(5+Math.random()*7)+'s';
+    f.style.animationDelay=(-Math.random()*10)+'s';
+    var sz=2+Math.random()*4;f.style.width=sz+'px';f.style.height=sz+'px';
+    f.style.opacity=(.35+Math.random()*.55);
+    s5.insertBefore(f,s5.firstChild);
+  }
+  go(0);
+})();
+</script>
+</body>
+</html>
